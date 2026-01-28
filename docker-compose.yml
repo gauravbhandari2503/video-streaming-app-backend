@@ -1,0 +1,51 @@
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:14
+    container_name: stream_db
+    restart: always
+    environment:
+      POSTGRES_USER: gaurav
+      POSTGRES_PASSWORD: dbpassword
+      POSTGRES_DB: stream_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      # Initialize schema automatically
+      - ./schema.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # Redis Cache
+  redis:
+    image: redis:alpine
+    container_name: stream_redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  # LocalStack (AWS Emulator)
+  localstack:
+    image: localstack/localstack
+    container_name: stream_localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - DEBUG=0
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - ./localstack_data:/var/lib/localstack
+      - "/var/run/docker.sock:/var/run/docker.sock"
+
+  # Database UI
+  adminer:
+    image: adminer
+    container_name: adminer_ui
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  pg_data:

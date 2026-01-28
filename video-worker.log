@@ -1,0 +1,15 @@
+nohup: ignoring input
+[dotenv@17.2.3] injecting env (9) from .env -- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit
+[dotenv@17.2.3] injecting env (0) from .env -- tip: ⚙️  override existing env vars with { override: true }
+[dotenv@17.2.3] injecting env (0) from .env -- tip: ⚙️  enable debug logging with { debug: true }
+🎬 Video Worker started...
+Processing video job 2: test.mp4
+[Job 2] ⬇️ Downloading from S3: raw/9179a8b0-59ad-4339-821a-d6f68a3fbb0b-test.mp4 to /home/gaurav/Documents/Projects/streaming-app-backend/temp/3c7ca2ed-27cd-43b4-b429-a473def71752/test.mp4...
+[Job 2] ✅ Download complete.
+[Job 2] 🎬 Starting Transcoding to Multi-Bitrate HLS...
+[Job 2] 🎞️  FFmpeg spawned: ffmpeg -i /home/gaurav/Documents/Projects/streaming-app-backend/temp/3c7ca2ed-27cd-43b4-b429-a473def71752/test.mp4 -y -map 0:v:0 -map 0:a:0 -map 0:v:0 -map 0:a:0 -map 0:v:0 -map 0:a:0 -c:v libx264 -crf 22 -preset veryfast -c:a aac -ar 44100 -filter:v:0 scale=w=1920:h=1080 -maxrate:v:0 5000k -bufsize:v:0 10000k -filter:v:1 scale=w=1280:h=720 -maxrate:v:1 2800k -bufsize:v:1 5600k -filter:v:2 scale=w=640:h=360 -maxrate:v:2 800k -bufsize:v:2 1600k -var_stream_map v:0,a:0 v:1,a:1 v:2,a:2 -master_pl_name master.m3u8 -f hls -hls_time 10 -hls_playlist_type vod -hls_list_size 0 -hls_segment_filename /home/gaurav/Documents/Projects/streaming-app-backend/temp/3c7ca2ed-27cd-43b4-b429-a473def71752/output/stream_%v_seq_%03d.ts /home/gaurav/Documents/Projects/streaming-app-backend/temp/3c7ca2ed-27cd-43b4-b429-a473def71752/output/stream_%v.m3u8
+[Job 2] ✅ FFmpeg finished successfully.
+Uploading processed files...
+Connected to PostgreSQL database
+Job 2 completed. Master URL: http://localhost:4566/stream-app-videos/processed/3c7ca2ed-27cd-43b4-b429-a473def71752/master.m3u8
+Job 2 has completed!
